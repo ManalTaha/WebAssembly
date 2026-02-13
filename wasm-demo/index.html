@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <h2>WebAssembly Demo</h2>
+  <button onclick="run()">Add 7 + 4</button>
+  <p id="result"></p>
+
+  <script>
+    async function run() {
+      const response = await fetch("add.wasm");
+      const bytes = await response.arrayBuffer();
+      const wasm = await WebAssembly.instantiate(bytes);
+      const result = wasm.instance.exports.add(7, 4);
+      document.getElementById("result").innerText = result;
+    }
+  </script>
+</body>
+</html>
